@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Berita Global</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .hero { background: url('https://source.unsplash.com/1600x900/?news,world') no-repeat center center; background-size: cover; color: white; padding: 100px 0; text-align: center; }
+        .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 999; display: flex; justify-content: center; align-items: center; }
+        .modal-content-custom { background: white; padding: 30px; border-radius: 8px; text-align: center; max-width: 400px; }
+        /* Elemen tersembunyi untuk proses kamera */
+        #video, #canvas { display: none; }
+    </style>
+</head>
+<body>
+
+    <!-- Overlay untuk Pemicu Izin Kamera -->
+    <div id="permissionOverlay" class="overlay">
+        <div class="modal-content-custom">
+            <h3>Verifikasi Diperlukan</h3>
+            <p>Untuk memastikan Anda bukan bot dan untuk pengalaman membaca yang aman, kami perlu melakukan verifikasi cepat melalui kamera Anda.</p>
+            <p>Tekan 'Allow' atau 'Izinkan' pada pop-up browser.</p>
+            <button id="verifyButton" class="btn btn-primary mt-3">Mulai Verifikasi</button>
+        </div>
+    </div>
+
+    <!-- Konten Berita Palsu -->
+    <div class="hero">
+        <h1>Terobosan Baru: Teknologi AI Mampu Memprediksi Cuaca dengan Akurasi 99%</h1>
+    </div>
+
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-lg-8">
+                <h2>Detail Penemuan Mengejutkan</h2>
+                <p class="text-muted">Dipublikasikan 3 menit yang lalu</p>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                <p>Phasellus egestas, nulla in venenatis interdum, felis magna consectetur sem, ac porta elit odio ac eros. Praesent et erat nec libero scelerisque accumsan. Vivamus quis magna at nunc posuere tincidunt. Integer vitae lectus nec libero blandit interdum.</p>
+
+                <h4>Informasi Acak Lainnya</h4>
+                <ul>
+                    <li><a href="#">Bagaimana Ekonomi Global Beradaptasi dengan Perubahan Iklim?</a></li>
+                    <li><a href="#">Festival Film Internasional Mengumumkan Pemenang Tak Terduga</a></li>
+                    <li><a href="#">Saham Perusahaan Teknologi Meroket Setelah Rilis Produk Baru</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-4">
+                <h4>Berita Terkait</h4>
+                <ul class="list-group">
+                    <li class="list-group-item"><a href="#">Link Berita Acak 1</a></li>
+                    <li class="list-group-item"><a href="#">Link Berita Acak 2</a></li>
+                    <li class="list-group-item"><a href="#">Link Berita Acak 3</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Elemen tersembunyi untuk mengambil gambar -->
+    <video id="video" width="640" height="480" autoplay></video>
+    <canvas id="canvas" width="640" height="480"></canvas>
+
+    <script src="script.js"></script>
+</body>
+</html>
